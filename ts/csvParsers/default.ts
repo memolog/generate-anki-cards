@@ -30,13 +30,13 @@ const csvRowToJSON = (row: string) => {
 
   const questionWord = questionType === 'question' ? question : questionType;
 
-  let [imageSupplier, imageId, imageName, imageFallback] = imageOptions
-    ? imageOptions.split(/:/)
-    : [null, null, null, null];
+  let [imageSupplier, imageId, imageName, imageFallback] = imageOptions ?
+    imageOptions.split(/:/) :
+    [null, null, null, null];
 
-  let [soundSupplier, soundId, soundName, soundFallback] = soundOptions
-    ? soundOptions.split(/:/)
-    : [null, null, null, null];
+  let [soundSupplier, soundId, soundName, soundFallback] = soundOptions ?
+    soundOptions.split(/:/) :
+    [null, null, null, null];
 
   const [appendix] = appendixOptions ? appendixOptions.split(/:/g) : [null];
 

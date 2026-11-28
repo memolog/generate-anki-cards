@@ -2,7 +2,7 @@
 
 'use strict;';
 
-import * as program from 'commander';
+import {program} from 'commander';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as puppeteer from 'puppeteer';
@@ -13,15 +13,16 @@ import createImportFile from './createImportFile';
 import {DataCache} from './dataCache';
 
 const main = () => {
-  return new Promise(async (resolve, reject) => {
+  return new Promise<void>(async (resolve, reject) => {
     program
       .version('1.0.0')
-      .option('-i, --input <file')
+      .option('-i, --input <file>')
       .option('-o, --output <file>')
       .option('-d, --dirname <directory>')
       .option('--media <string>', 'media directory to save images and sounds')
       .option('--parser <string>', 'CSV parser to use')
       .parse(process.argv);
+    const options = program.opts();
 
     let browser: puppeteer.Browser;
     let page: puppeteer.Page;
@@ -35,15 +36,15 @@ const main = () => {
 
     const contents: string[] = [];
 
-    const dir = program.dirname || '.';
-    const input = program.input || 'data.csv';
+    const dir = options.dirname || '.';
+    const input = options.input || 'data.csv';
 
     const inputFile = path.resolve(process.cwd(), dir, input);
     const inputFileExt = path.extname(inputFile);
 
     let outDir;
-    if (program.output) {
-      outDir = path.resolve(process.cwd(), dir, program.output);
+    if (options.output) {
+      outDir = path.resolve(process.cwd(), dir, options.output);
     } else {
       outDir = path.dirname(inputFile);
     }
@@ -55,7 +56,7 @@ const main = () => {
       stream.pause();
 
       let jsonDataArray = [];
-      let csvParserName = program.parser;
+      let csvParserName = options.parser;
       if (!csvParserName) {
         const match = path.dirname(inputFile).match(/\/([^\/]+)$/);
         if (match && match[1]) {

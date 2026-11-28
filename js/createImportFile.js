@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = createImportFile;
 const fs = require("fs");
 function createImportFile(content, outDir, basename) {
     return new Promise((resolve, reject) => {
@@ -14,4 +15,3 @@ function createImportFile(content, outDir, basename) {
         });
     });
 }
-exports.default = createImportFile;

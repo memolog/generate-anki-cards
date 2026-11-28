@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = unsplash;
 const path = require("path");
 const dataCache_1 = require("../dataCache"); // eslint-disable-line
 function unsplash(options) {
@@ -77,4 +78,3 @@ function unsplash(options) {
         }
     });
 }
-exports.default = unsplash;

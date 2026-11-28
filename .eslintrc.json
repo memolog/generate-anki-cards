@@ -1,6 +1,6 @@
 {
   "extends": "google",
-  "parser": "typescript-eslint-parser",
+  "parser": "@typescript-eslint/parser",
   "rules": {
     "object-curly-spacing": [2, "never"],
     "indent": "off",

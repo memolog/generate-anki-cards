@@ -2,7 +2,7 @@
 'use strict;';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const program = require("commander");
+const commander_1 = require("commander");
 const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer");
@@ -12,14 +12,15 @@ const createImportFile_1 = require("./createImportFile");
 const dataCache_1 = require("./dataCache");
 const main = () => {
     return new Promise(async (resolve, reject) => {
-        program
+        commander_1.program
             .version('1.0.0')
-            .option('-i, --input <file')
+            .option('-i, --input <file>')
             .option('-o, --output <file>')
             .option('-d, --dirname <directory>')
             .option('--media <string>', 'media directory to save images and sounds')
             .option('--parser <string>', 'CSV parser to use')
             .parse(process.argv);
+        const options = commander_1.program.opts();
         let browser;
         let page;
         try {
@@ -31,13 +32,13 @@ const main = () => {
             return;
         }
         const contents = [];
-        const dir = program.dirname || '.';
-        const input = program.input || 'data.csv';
+        const dir = options.dirname || '.';
+        const input = options.input || 'data.csv';
         const inputFile = path.resolve(process.cwd(), dir, input);
         const inputFileExt = path.extname(inputFile);
         let outDir;
-        if (program.output) {
-            outDir = path.resolve(process.cwd(), dir, program.output);
+        if (options.output) {
+            outDir = path.resolve(process.cwd(), dir, options.output);
         }
         else {
             outDir = path.dirname(inputFile);
@@ -47,7 +48,7 @@ const main = () => {
         stream.on('data', async (data) => {
             stream.pause();
             let jsonDataArray = [];
-            let csvParserName = program.parser;
+            let csvParserName = options.parser;
             if (!csvParserName) {
                 const match = path.dirname(inputFile).match(/\/([^\/]+)$/);
                 if (match && match[1]) {
@@ -66,7 +67,7 @@ const main = () => {
                     csvParserName = 'default';
                     csvParserPath = path.resolve(__dirname, `csvParsers/${csvParserName}.js`);
                 }
-                const csvParser = await Promise.resolve().then(() => require(csvParserPath));
+                const csvParser = await Promise.resolve(`${csvParserPath}`).then(s => require(s));
                 jsonDataArray = csvParser.default(data);
             }
             else {
@@ -81,7 +82,7 @@ const main = () => {
             for (const jsonData of jsonDataArray) {
                 try {
                     console.log(`---- ${jsonData.backText} ----`);
-                    const content = await fetchResource_1.default(page, jsonData, outDir, program.opts());
+                    const content = await (0, fetchResource_1.default)(page, jsonData, outDir, commander_1.program.opts());
                     contents.push(content);
                 }
                 catch (err) {
@@ -90,7 +91,7 @@ const main = () => {
                 }
             }
             try {
-                await createImportFile_1.default(contents.join('\n'), outDir, path.basename(inputFile, inputFileExt));
+                await (0, createImportFile_1.default)(contents.join('\n'), outDir, path.basename(inputFile, inputFileExt));
                 await dataCacheInstance.updateCacheFile();
                 await browser.close();
             }

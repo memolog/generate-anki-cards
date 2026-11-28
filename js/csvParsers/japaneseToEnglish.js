@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = defaultCsvParser;
 const util_1 = require("./util");
 const csvRowToJSON = (row) => {
     const [japanese, ...sentences] = row.split(/,/).map((r) => r.trim());
@@ -14,7 +15,7 @@ const csvRowToJSON = (row) => {
         break;
     }
     const english = sentences.join(', ');
-    const fileName = util_1.generateFileName(english);
+    const fileName = (0, util_1.generateFileName)(english);
     const jsonData = {
         frontText: japanese,
         backText: english,
@@ -42,4 +43,3 @@ function defaultCsvParser(data) {
     }
     return result;
 }
-exports.default = defaultCsvParser;

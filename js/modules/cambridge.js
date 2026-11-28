@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = cambridge;
 const dataCache_1 = require("../dataCache"); // eslint-disable-line
 function cambridge(options) {
     return new Promise(async (resolve, reject) => {
@@ -67,4 +68,3 @@ function cambridge(options) {
         }
     });
 }
-exports.default = cambridge;

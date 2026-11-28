@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = defaultCsvParser;
 const path = require("path");
 const generateFileName = (fileName) => {
     return fileName
@@ -13,12 +14,12 @@ const csvRowToJSON = (row) => {
     answerWord = answerWord.replace(/&#44;/g, ',');
     const [questionType, question, questionSupplier, questionId, questionFallback,] = questionData.split(/:/);
     const questionWord = questionType === 'question' ? question : questionType;
-    let [imageSupplier, imageId, imageName, imageFallback] = imageOptions
-        ? imageOptions.split(/:/)
-        : [null, null, null, null];
-    let [soundSupplier, soundId, soundName, soundFallback] = soundOptions
-        ? soundOptions.split(/:/)
-        : [null, null, null, null];
+    let [imageSupplier, imageId, imageName, imageFallback] = imageOptions ?
+        imageOptions.split(/:/) :
+        [null, null, null, null];
+    let [soundSupplier, soundId, soundName, soundFallback] = soundOptions ?
+        soundOptions.split(/:/) :
+        [null, null, null, null];
     const [appendix] = appendixOptions ? appendixOptions.split(/:/g) : [null];
     const fileName = generateFileName(answerWord);
     let imageFileName;
@@ -98,4 +99,3 @@ function defaultCsvParser(data) {
     }
     return result;
 }
-exports.default = defaultCsvParser;

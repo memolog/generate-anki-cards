@@ -1,9 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.DataCache = void 0;
 const fs = require("fs");
 const path = require("path");
 const touch = require("touch");
 class DataCache {
+    static singletone;
+    static filename = 'data_cache.json';
+    outDir;
+    data;
     constructor(outDir) {
         this.outDir = outDir || 'out';
     }
@@ -60,5 +65,4 @@ class DataCache {
         });
     }
 }
-DataCache.filename = 'data_cache.json';
 exports.DataCache = DataCache;

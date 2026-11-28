@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = unsplash;
 const textToSpeech = require("@google-cloud/text-to-speech");
 const fs = require("fs");
 const util = require("util");
@@ -12,7 +13,7 @@ function unsplash(options) {
         let copyright;
         let downloaded;
         if (process.env.GOOGLE_APPLICATION_CREDENTIALS) {
-            if (!(await checkFileExists_1.default(name, ext, outDir, mediaDir))) {
+            if (!(await (0, checkFileExists_1.default)(name, ext, outDir, mediaDir))) {
                 console.log('download audio file from google text-to-speech API');
                 const request = {
                     voice: {
@@ -48,4 +49,3 @@ function unsplash(options) {
         resolve({ soundUrl, copyright, downloaded });
     });
 }
-exports.default = unsplash;

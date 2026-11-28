@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.generateFileName = generateFileName;
 function generateFileName(fileName) {
     return fileName
         .replace(/<[^>]+>/g, '')
@@ -7,4 +8,3 @@ function generateFileName(fileName) {
         .replace(/[^0-9a-zA-Z_]/g, '')
         .toLocaleLowerCase();
 }
-exports.generateFileName = generateFileName;

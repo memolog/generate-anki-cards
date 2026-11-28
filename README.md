@@ -4,7 +4,7 @@ Genarating a import file for [Anki](https://ankiweb.net)
 
 The main purpose of this CLI tool is generating English words list to memorize with Anki. The script can parse csv or json file, like the following format
 
-This tools uses Puppeteer and Chromium. You have to wait for a while to install them.
+This tools uses Puppeteer and Chromium. You have to wait for a while to install them. Node.js 22.12 or newer is required.
 
 ## Usage
 

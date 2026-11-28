@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = defaultCsvParser;
 const generateFileName = (fileName) => {
     return fileName
         .replace(/<[^>]+>([^<]*)<\/[^>]+>/, '$1')
@@ -35,4 +36,3 @@ function defaultCsvParser(data) {
     }
     return result;
 }
-exports.default = defaultCsvParser;

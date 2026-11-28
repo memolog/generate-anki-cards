@@ -75,9 +75,9 @@ export default async function fetchResource(
         const searchWord = dataOptions.searchWord || '';
 
         const imageId = dataOptions.id;
-        const imageFileName = /^(local|direct)$/.test(supplier)
-          ? imageId
-          : null;
+        const imageFileName = /^(local|direct)$/.test(supplier) ?
+          imageId :
+          null;
         const imageExt = imageFileName ? path.extname(imageFileName) : '.jpg';
 
         const imageName =
@@ -152,9 +152,9 @@ export default async function fetchResource(
 
         const searchWord = dataOptions.searchWord || '';
         const soundId = dataOptions.id;
-        const soundFileName = /^(local|direct)$/.test(supplier)
-          ? soundId
-          : null;
+        const soundFileName = /^(local|direct)$/.test(supplier) ?
+          soundId :
+          null;
 
         const soundExt = soundFileName ? path.extname(soundFileName) : '.mp3';
         const soundName =

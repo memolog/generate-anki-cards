@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = unsplash;
 function unsplash(options) {
     return new Promise(async (resolve, reject) => {
         const { id } = options;
@@ -15,4 +16,3 @@ function unsplash(options) {
         resolve({ thumbUrl: url, soundUrl: url, copyright: copyright });
     });
 }
-exports.default = unsplash;

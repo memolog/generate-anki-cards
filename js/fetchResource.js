@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = fetchResource;
 const path = require("path");
 const download_1 = require("./download");
 const checkFileExists_1 = require("./checkFileExists");
@@ -44,9 +45,9 @@ async function fetchResource(page, data, outDir, options) {
                 }
                 const searchWord = dataOptions.searchWord || '';
                 const imageId = dataOptions.id;
-                const imageFileName = /^(local|direct)$/.test(supplier)
-                    ? imageId
-                    : null;
+                const imageFileName = /^(local|direct)$/.test(supplier) ?
+                    imageId :
+                    null;
                 const imageExt = imageFileName ? path.extname(imageFileName) : '.jpg';
                 const imageName = dataOptions.name ||
                     (imageFileName ? path.basename(imageFileName, imageExt) : null) ||
@@ -56,7 +57,7 @@ async function fetchResource(page, data, outDir, options) {
                         .toLocaleLowerCase();
                 let copyright;
                 const modulePath = path.resolve(__dirname, `./modules/${supplier}`);
-                const module = (await Promise.resolve().then(() => require(modulePath))).default;
+                const module = (await Promise.resolve(`${modulePath}`).then(s => require(s))).default;
                 let result;
                 const fetchOptions = {
                     page,
@@ -77,15 +78,15 @@ async function fetchResource(page, data, outDir, options) {
                     const fallback = dataOptions.fallback || 'unsplash';
                     if (fallback && fallback !== 'none') {
                         const modulePath = path.resolve(__dirname, `./modules/${fallback}`);
-                        const module = (await Promise.resolve().then(() => require(modulePath))).default;
+                        const module = (await Promise.resolve(`${modulePath}`).then(s => require(s))).default;
                         result = await module(fetchOptions);
                     }
                 }
                 const thumbUrl = result.thumbUrl;
                 if (thumbUrl) {
                     copyright = result.copyright;
-                    if (!(await checkFileExists_1.default(imageName, imageExt, outDir, mediaDir))) {
-                        await download_1.default(thumbUrl, imageName, imageExt, outDir, mediaDir);
+                    if (!(await (0, checkFileExists_1.default)(imageName, imageExt, outDir, mediaDir))) {
+                        await (0, download_1.default)(thumbUrl, imageName, imageExt, outDir, mediaDir);
                     }
                 }
                 if (thumbUrl ||
@@ -109,9 +110,9 @@ async function fetchResource(page, data, outDir, options) {
                 }
                 const searchWord = dataOptions.searchWord || '';
                 const soundId = dataOptions.id;
-                const soundFileName = /^(local|direct)$/.test(supplier)
-                    ? soundId
-                    : null;
+                const soundFileName = /^(local|direct)$/.test(supplier) ?
+                    soundId :
+                    null;
                 const soundExt = soundFileName ? path.extname(soundFileName) : '.mp3';
                 const soundName = dataOptions.name ||
                     (soundFileName ? path.basename(soundFileName, soundExt) : null) ||
@@ -122,7 +123,7 @@ async function fetchResource(page, data, outDir, options) {
                 let copyright;
                 let soundIPA;
                 const modulePath = path.resolve(__dirname, `./modules/${supplier}`);
-                const module = (await Promise.resolve().then(() => require(modulePath))).default;
+                const module = (await Promise.resolve(`${modulePath}`).then(s => require(s))).default;
                 let result;
                 const fetchOptions = {
                     page,
@@ -143,7 +144,7 @@ async function fetchResource(page, data, outDir, options) {
                     const fallback = dataOptions.fallback || 'google';
                     if (fallback && fallback !== 'none') {
                         const modulePath = path.resolve(__dirname, `./modules/${fallback}`);
-                        const module = (await Promise.resolve().then(() => require(modulePath))).default;
+                        const module = (await Promise.resolve(`${modulePath}`).then(s => require(s))).default;
                         result = await module(fetchOptions);
                     }
                 }
@@ -155,8 +156,8 @@ async function fetchResource(page, data, outDir, options) {
                     soundIPA = result.soundIPA;
                 }
                 if (soundUrl) {
-                    if (!(await checkFileExists_1.default(soundName, soundExt, outDir, mediaDir))) {
-                        await download_1.default(soundUrl, soundName, soundExt, outDir, mediaDir);
+                    if (!(await (0, checkFileExists_1.default)(soundName, soundExt, outDir, mediaDir))) {
+                        await (0, download_1.default)(soundUrl, soundName, soundExt, outDir, mediaDir);
                     }
                 }
                 const html = `[sound:${soundName}${soundExt}]`;
@@ -213,4 +214,3 @@ async function fetchResource(page, data, outDir, options) {
         resolve(content.join(';'));
     });
 }
-exports.default = fetchResource;

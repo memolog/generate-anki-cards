@@ -34,9 +34,9 @@ const csvRowToJSON = (row: string) => {
     }
     const sentence = sentences.join(', ');
     const backSoundFileName = generateFileName(sentence);
-    const backAppendix = sentenceTranslation
-      ? `${sentence}<br>${sentenceTranslation}`
-      : sentence;
+    const backAppendix = sentenceTranslation ?
+      `${sentence}<br>${sentenceTranslation}` :
+      sentence;
 
     Object.assign(jsonData, {
       backAppendix: backAppendix,

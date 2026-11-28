@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import * as mkdirp from 'mkdirp';
+import {mkdirp} from 'mkdirp';
 import * as https from 'https';
 
 export default function download(
@@ -12,11 +12,7 @@ export default function download(
   return new Promise<void>((resolve, reject) => {
     const dir = `${outDir}/${mediaDir}`;
     ext = ext.toLocaleLowerCase();
-    mkdirp(dir, (err) => {
-      if (err) {
-        reject(err);
-        return;
-      }
+    mkdirp(dir).then(() => {
       const file = fs.createWriteStream(`${dir}/${name}${ext}`);
 
       console.log(`download: ${url}`);
@@ -33,6 +29,6 @@ export default function download(
         .on('error', (e) => {
           console.error(e);
         });
-    });
+    }).catch(reject);
   });
 }

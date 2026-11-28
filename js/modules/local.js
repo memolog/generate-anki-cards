@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = unsplash;
 const fs = require("fs");
 const path = require("path");
 const checkFileExists_1 = require("../checkFileExists");
@@ -11,7 +12,7 @@ function unsplash(options) {
         const distExt = path.extname(distPath);
         const distName = path.basename(distPath, distExt);
         const downloaded = true;
-        if (await checkFileExists_1.default(distName, distExt, outDir, mediaDir)) {
+        if (await (0, checkFileExists_1.default)(distName, distExt, outDir, mediaDir)) {
             resolve({ downloaded });
             return;
         }
@@ -24,4 +25,3 @@ function unsplash(options) {
         });
     });
 }
-exports.default = unsplash;

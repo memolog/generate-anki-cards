@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = defaultCsvParser;
 const util_1 = require("./util");
 const csvRowToJSON = (row) => {
     const [word, translation, ...sentences] = row.split(/,/).map((r) => r.trim());
-    const fileName = util_1.generateFileName(word);
+    const fileName = (0, util_1.generateFileName)(word);
     const jsonData = {
         frontText: word,
         frontSound: {
@@ -32,10 +33,10 @@ const csvRowToJSON = (row) => {
             break;
         }
         const sentence = sentences.join(', ');
-        const backSoundFileName = util_1.generateFileName(sentence);
-        const backAppendix = sentenceTranslation
-            ? `${sentence}<br>${sentenceTranslation}`
-            : sentence;
+        const backSoundFileName = (0, util_1.generateFileName)(sentence);
+        const backAppendix = sentenceTranslation ?
+            `${sentence}<br>${sentenceTranslation}` :
+            sentence;
         Object.assign(jsonData, {
             backAppendix: backAppendix,
             backSound: {
@@ -60,4 +61,3 @@ function defaultCsvParser(data) {
     }
     return result;
 }
-exports.default = defaultCsvParser;
